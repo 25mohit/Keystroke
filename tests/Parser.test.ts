@@ -122,7 +122,8 @@ describe('Parser', () => {
 
         it('should stop an unclosed destination at the end of the line', () => {
             const doc = parse('[x](a(b\nnext');
-            expect((doc.children[0] as LinkNode).url).toBe('a(b');
+            expect(doc.children[0]).toBeInstanceOf(TextNode);
+            expect(doc.children[0].value).toBe('[x](a(b');
             expect(doc.children.some(child => child.value === 'next')).toBe(true);
         });
     });

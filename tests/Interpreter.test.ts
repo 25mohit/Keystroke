@@ -253,6 +253,15 @@ describe('Markdown Interpreter', () => {
             expect(processMarkdown(input)).toBe(expected);
         });
 
+        it.each([
+            ['Keep [text](path', 'Keep [text](path'],
+            ['[x](a(b\nnext', '[x](a(b<br>\nnext'],
+            ['[x](a(b)\n[valid](page)', '[x](a(b)<br>\n<a href="page">valid</a>'],
+            ['[x](path "title', '[x](path &quot;title'],
+        ])('keeps an unfinished destination literal in %j', (input, expected) => {
+            expect(processMarkdown(input)).toBe(expected);
+        });
+
         it('does not link `[a] (b)` (space before the paren)', () => {
             // Paragraph-level parens are dropped separately (#33), so pin the
             // full output inside a list item, where they survive.
