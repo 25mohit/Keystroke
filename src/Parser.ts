@@ -480,7 +480,7 @@ export class Parser {
             this.nextToken();
         }
         if (this.currentTokenIs(TokenType.RIGHT_PARENTHESIS)) this.nextToken();
-        else if (image) return new TextNode(start, raw);
+        else return new TextNode(start, raw);
 
         const target = destination(url);
         if (!target && image) return new TextNode(start, raw + ')');
